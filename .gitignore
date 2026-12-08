@@ -1,0 +1,30 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Datasets & large generated caches (kept on Google Drive, never pushed to GitHub)
+dataset/
+IAM_Dataset/
+IAM_XML/
+IAM_PHOC_Database/
+IAM_Preprocessed/
+features/*.npy
+features/*.npz
+models/*.joblib
+models/*.pkl
+results/*.png
+*.tgz
+*.tar
+*.tar.gz
+
+# OS / IDE / Notebooks checkpoints
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

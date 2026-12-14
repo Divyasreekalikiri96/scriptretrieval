@@ -1,0 +1,406 @@
+{
+  "mode": "demo",
+  "count": 80,
+  "items": [
+    {
+      "word_id": "demo_000_hello",
+      "transcription": "Hello",
+      "image_rel_path": "images/demo_000_hello.png"
+    },
+    {
+      "word_id": "demo_001_hell",
+      "transcription": "hell",
+      "image_rel_path": "images/demo_001_hell.png"
+    },
+    {
+      "word_id": "demo_002_help",
+      "transcription": "help",
+      "image_rel_path": "images/demo_002_help.png"
+    },
+    {
+      "word_id": "demo_003_held",
+      "transcription": "held",
+      "image_rel_path": "images/demo_003_held.png"
+    },
+    {
+      "word_id": "demo_004_world",
+      "transcription": "World",
+      "image_rel_path": "images/demo_004_world.png"
+    },
+    {
+      "word_id": "demo_005_word",
+      "transcription": "word",
+      "image_rel_path": "images/demo_005_word.png"
+    },
+    {
+      "word_id": "demo_006_words",
+      "transcription": "words",
+      "image_rel_path": "images/demo_006_words.png"
+    },
+    {
+      "word_id": "demo_007_hand",
+      "transcription": "hand",
+      "image_rel_path": "images/demo_007_hand.png"
+    },
+    {
+      "word_id": "demo_008_handwriting",
+      "transcription": "Handwriting",
+      "image_rel_path": "images/demo_008_handwriting.png"
+    },
+    {
+      "word_id": "demo_009_writing",
+      "transcription": "writing",
+      "image_rel_path": "images/demo_009_writing.png"
+    },
+    {
+      "word_id": "demo_010_write",
+      "transcription": "write",
+      "image_rel_path": "images/demo_010_write.png"
+    },
+    {
+      "word_id": "demo_011_written",
+      "transcription": "written",
+      "image_rel_path": "images/demo_011_written.png"
+    },
+    {
+      "word_id": "demo_012_read",
+      "transcription": "Read",
+      "image_rel_path": "images/demo_012_read.png"
+    },
+    {
+      "word_id": "demo_013_book",
+      "transcription": "book",
+      "image_rel_path": "images/demo_013_book.png"
+    },
+    {
+      "word_id": "demo_014_paper",
+      "transcription": "paper",
+      "image_rel_path": "images/demo_014_paper.png"
+    },
+    {
+      "word_id": "demo_015_note",
+      "transcription": "note",
+      "image_rel_path": "images/demo_015_note.png"
+    },
+    {
+      "word_id": "demo_016_letter",
+      "transcription": "Letter",
+      "image_rel_path": "images/demo_016_letter.png"
+    },
+    {
+      "word_id": "demo_017_pen",
+      "transcription": "pen",
+      "image_rel_path": "images/demo_017_pen.png"
+    },
+    {
+      "word_id": "demo_018_image",
+      "transcription": "image",
+      "image_rel_path": "images/demo_018_image.png"
+    },
+    {
+      "word_id": "demo_019_photo",
+      "transcription": "photo",
+      "image_rel_path": "images/demo_019_photo.png"
+    },
+    {
+      "word_id": "demo_020_search",
+      "transcription": "Search",
+      "image_rel_path": "images/demo_020_search.png"
+    },
+    {
+      "word_id": "demo_021_retrieve",
+      "transcription": "retrieve",
+      "image_rel_path": "images/demo_021_retrieve.png"
+    },
+    {
+      "word_id": "demo_022_retrieval",
+      "transcription": "retrieval",
+      "image_rel_path": "images/demo_022_retrieval.png"
+    },
+    {
+      "word_id": "demo_023_query",
+      "transcription": "query",
+      "image_rel_path": "images/demo_023_query.png"
+    },
+    {
+      "word_id": "demo_024_result",
+      "transcription": "Result",
+      "image_rel_path": "images/demo_024_result.png"
+    },
+    {
+      "word_id": "demo_025_rank",
+      "transcription": "rank",
+      "image_rel_path": "images/demo_025_rank.png"
+    },
+    {
+      "word_id": "demo_026_score",
+      "transcription": "score",
+      "image_rel_path": "images/demo_026_score.png"
+    },
+    {
+      "word_id": "demo_027_match",
+      "transcription": "match",
+      "image_rel_path": "images/demo_027_match.png"
+    },
+    {
+      "word_id": "demo_028_vector",
+      "transcription": "Vector",
+      "image_rel_path": "images/demo_028_vector.png"
+    },
+    {
+      "word_id": "demo_029_cosine",
+      "transcription": "cosine",
+      "image_rel_path": "images/demo_029_cosine.png"
+    },
+    {
+      "word_id": "demo_030_ridge",
+      "transcription": "ridge",
+      "image_rel_path": "images/demo_030_ridge.png"
+    },
+    {
+      "word_id": "demo_031_model",
+      "transcription": "model",
+      "image_rel_path": "images/demo_031_model.png"
+    },
+    {
+      "word_id": "demo_032_feature",
+      "transcription": "Feature",
+      "image_rel_path": "images/demo_032_feature.png"
+    },
+    {
+      "word_id": "demo_033_python",
+      "transcription": "python",
+      "image_rel_path": "images/demo_033_python.png"
+    },
+    {
+      "word_id": "demo_034_script",
+      "transcription": "script",
+      "image_rel_path": "images/demo_034_script.png"
+    },
+    {
+      "word_id": "demo_035_english",
+      "transcription": "english",
+      "image_rel_path": "images/demo_035_english.png"
+    },
+    {
+      "word_id": "demo_036_computer",
+      "transcription": "Computer",
+      "image_rel_path": "images/demo_036_computer.png"
+    },
+    {
+      "word_id": "demo_037_vision",
+      "transcription": "vision",
+      "image_rel_path": "images/demo_037_vision.png"
+    },
+    {
+      "word_id": "demo_038_machine",
+      "transcription": "machine",
+      "image_rel_path": "images/demo_038_machine.png"
+    },
+    {
+      "word_id": "demo_039_learning",
+      "transcription": "learning",
+      "image_rel_path": "images/demo_039_learning.png"
+    },
+    {
+      "word_id": "demo_040_classical",
+      "transcription": "Classical",
+      "image_rel_path": "images/demo_040_classical.png"
+    },
+    {
+      "word_id": "demo_041_system",
+      "transcription": "system",
+      "image_rel_path": "images/demo_041_system.png"
+    },
+    {
+      "word_id": "demo_042_london",
+      "transcription": "london",
+      "image_rel_path": "images/demo_042_london.png"
+    },
+    {
+      "word_id": "demo_043_house",
+      "transcription": "house",
+      "image_rel_path": "images/demo_043_house.png"
+    },
+    {
+      "word_id": "demo_044_home",
+      "transcription": "Home",
+      "image_rel_path": "images/demo_044_home.png"
+    },
+    {
+      "word_id": "demo_045_water",
+      "transcription": "water",
+      "image_rel_path": "images/demo_045_water.png"
+    },
+    {
+      "word_id": "demo_046_light",
+      "transcription": "light",
+      "image_rel_path": "images/demo_046_light.png"
+    },
+    {
+      "word_id": "demo_047_time",
+      "transcription": "time",
+      "image_rel_path": "images/demo_047_time.png"
+    },
+    {
+      "word_id": "demo_048_people",
+      "transcription": "People",
+      "image_rel_path": "images/demo_048_people.png"
+    },
+    {
+      "word_id": "demo_049_school",
+      "transcription": "school",
+      "image_rel_path": "images/demo_049_school.png"
+    },
+    {
+      "word_id": "demo_050_work",
+      "transcription": "work",
+      "image_rel_path": "images/demo_050_work.png"
+    },
+    {
+      "word_id": "demo_051_data",
+      "transcription": "data",
+      "image_rel_path": "images/demo_051_data.png"
+    },
+    {
+      "word_id": "demo_052_test",
+      "transcription": "Test",
+      "image_rel_path": "images/demo_052_test.png"
+    },
+    {
+      "word_id": "demo_053_train",
+      "transcription": "train",
+      "image_rel_path": "images/demo_053_train.png"
+    },
+    {
+      "word_id": "demo_054_class",
+      "transcription": "class",
+      "image_rel_path": "images/demo_054_class.png"
+    },
+    {
+      "word_id": "demo_055_learn",
+      "transcription": "learn",
+      "image_rel_path": "images/demo_055_learn.png"
+    },
+    {
+      "word_id": "demo_056_text",
+      "transcription": "Text",
+      "image_rel_path": "images/demo_056_text.png"
+    },
+    {
+      "word_id": "demo_057_macleod",
+      "transcription": "macleod",
+      "image_rel_path": "images/demo_057_macleod.png"
+    },
+    {
+      "word_id": "demo_058_number",
+      "transcription": "number",
+      "image_rel_path": "images/demo_058_number.png"
+    },
+    {
+      "word_id": "demo_059_first",
+      "transcription": "first",
+      "image_rel_path": "images/demo_059_first.png"
+    },
+    {
+      "word_id": "demo_060_second",
+      "transcription": "Second",
+      "image_rel_path": "images/demo_060_second.png"
+    },
+    {
+      "word_id": "demo_061_third",
+      "transcription": "third",
+      "image_rel_path": "images/demo_061_third.png"
+    },
+    {
+      "word_id": "demo_062_great",
+      "transcription": "great",
+      "image_rel_path": "images/demo_062_great.png"
+    },
+    {
+      "word_id": "demo_063_small",
+      "transcription": "small",
+      "image_rel_path": "images/demo_063_small.png"
+    },
+    {
+      "word_id": "demo_064_large",
+      "transcription": "Large",
+      "image_rel_path": "images/demo_064_large.png"
+    },
+    {
+      "word_id": "demo_065_clean",
+      "transcription": "clean",
+      "image_rel_path": "images/demo_065_clean.png"
+    },
+    {
+      "word_id": "demo_066_white",
+      "transcription": "white",
+      "image_rel_path": "images/demo_066_white.png"
+    },
+    {
+      "word_id": "demo_067_black",
+      "transcription": "black",
+      "image_rel_path": "images/demo_067_black.png"
+    },
+    {
+      "word_id": "demo_068_green",
+      "transcription": "Green",
+      "image_rel_path": "images/demo_068_green.png"
+    },
+    {
+      "word_id": "demo_069_river",
+      "transcription": "river",
+      "image_rel_path": "images/demo_069_river.png"
+    },
+    {
+      "word_id": "demo_070_stone",
+      "transcription": "stone",
+      "image_rel_path": "images/demo_070_stone.png"
+    },
+    {
+      "word_id": "demo_071_apple",
+      "transcription": "apple",
+      "image_rel_path": "images/demo_071_apple.png"
+    },
+    {
+      "word_id": "demo_072_table",
+      "transcription": "Table",
+      "image_rel_path": "images/demo_072_table.png"
+    },
+    {
+      "word_id": "demo_073_chair",
+      "transcription": "chair",
+      "image_rel_path": "images/demo_073_chair.png"
+    },
+    {
+      "word_id": "demo_074_music",
+      "transcription": "music",
+      "image_rel_path": "images/demo_074_music.png"
+    },
+    {
+      "word_id": "demo_075_smile",
+      "transcription": "smile",
+      "image_rel_path": "images/demo_075_smile.png"
+    },
+    {
+      "word_id": "demo_076_friend",
+      "transcription": "Friend",
+      "image_rel_path": "images/demo_076_friend.png"
+    },
+    {
+      "word_id": "demo_077_family",
+      "transcription": "family",
+      "image_rel_path": "images/demo_077_family.png"
+    },
+    {
+      "word_id": "demo_078_happy",
+      "transcription": "happy",
+      "image_rel_path": "images/demo_078_happy.png"
+    },
+    {
+      "word_id": "demo_079_peace",
+      "transcription": "peace",
+      "image_rel_path": "images/demo_079_peace.png"
+    }
+  ]
+}

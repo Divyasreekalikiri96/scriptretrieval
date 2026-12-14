@@ -24,8 +24,15 @@ Supports two retrieval modes:
 ```text
 IAM-Handwritten-Word-Retrieval/
 ├── README.md
-├── requirements.txt
+├── requirements.txt                      # Lean Vercel runtime deps (flask, numpy, pillow)
+├── requirements-colab.txt                # Full Colab/training deps (opencv, scikit-learn, etc.)
+├── pyproject.toml                        # Vercel Python entrypoint config (app.py)
+├── .vercelignore
 ├── .gitignore
+├── app.py                                # Vercel Flask web app (Method A & Method B)
+├── templates/
+│   └── index.html                        # Beginner-friendly two-tab web UI
+├── demo_assets/                          # Compact demo gallery & pure-NumPy Ridge weights for Vercel
 ├── notebooks/
 │   └── IAM_PHOC_Retrieval_System.ipynb   # Complete executable Google Colab notebook (Stages 2–8)
 ├── src/
@@ -37,13 +44,28 @@ IAM-Handwritten-Word-Retrieval/
 │   ├── features.py                       # Spatial Pyramid HOG, Dense-SIFT BoVW, TruncatedSVD pipeline
 │   ├── models.py                         # Ridge, LinearSVC, Logistic SGD, PLS & validation tuning
 │   ├── retrieval.py                      # Unified Method A (text) & Method B (image) retrieval engine
+│   ├── lite_engine.py                    # Pure-NumPy + Pillow inference engine for Vercel (<250MB limit)
 │   ├── evaluation.py                     # P@1, P@5, P@10, mAP, MRR, rank metrics
 │   └── ui.py                             # Interactive Colab ipywidgets & optional Gradio UI
 ├── scripts/
-│   └── run_pipeline.py                   # CLI script for end-to-end execution
+│   ├── run_pipeline.py                   # CLI script for end-to-end execution
+│   └── build_demo_assets.py              # Builds demo_assets/ and exports Colab models for Vercel
 └── tests/
     └── test_pipeline.py                  # Automated unit & integration tests
 ```
+
+---
+
+## Deploying to Vercel (Live Web Demo)
+
+Vercel uses `pyproject.toml` (`entrypoint = "app.py"`) and the lean `requirements.txt` (`flask`, `numpy`, `pillow` — staying well under Vercel's 250 MB serverless bundle limit via `src/lite_engine.py`).
+
+- **GitHub Auto-Deploy**: Pushing to `main` deploys directly on Vercel with zero extra configuration.
+- **CLI Deploy**:
+  ```bash
+  npx vercel --prod
+  ```
+- **Note**: Without the 1.2 GB IAM dataset mounted, Vercel runs on `demo_assets/` (compact multi-font sample gallery + pre-trained classical Ridge weights). Full IAM evaluation and training run in Google Colab using `requirements-colab.txt`.
 
 ---
 
@@ -59,11 +81,12 @@ IAM-Handwritten-Word-Retrieval/
 
 ---
 
-## Running Locally (Tests / CLI)
+## Running Locally (Tests / CLI / Web App)
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-colab.txt
 pytest -v
+python app.py
 ```
 
 To run the full pipeline locally given an IAM dataset directory:

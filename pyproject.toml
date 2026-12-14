@@ -1,0 +1,8 @@
+[project]
+name = "iam-handwritten-word-retrieval"
+version = "1.0.0"
+description = "IAM Handwritten Word Image Retrieval System using PHOC and Classical ML"
+requires-python = ">=3.11"
+
+[tool.vercel]
+entrypoint = "app.py"

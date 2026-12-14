@@ -1,0 +1,17 @@
+.venv/
+venv/
+.git/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+notebooks/
+tests/
+dataset/
+IAM_Dataset/
+IAM_XML/
+IAM_PHOC_Database/
+IAM_Preprocessed/
+*.tgz
+*.tar
+*.tar.gz
+*.log

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAM Handwritten Word Retrieval (PHOC + Classical ML)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --badge-bg: #eff6ff;
+      --badge-fg: #1e40af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    header {
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .panel.active { display: block; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    input[type="text"], select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    input[type="text"] { flex: 1; min-width: 220px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .preview-box {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: #f1f5f9;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .preview-box.visible { display: flex; }
+    .preview-item img {
+      max-height: 76px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      padding: 4px;
+    }
+    .preview-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .status-msg {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .result-card img {
+      max-width: 100%;
+      height: 58px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 4px;
+    }
+    .result-word {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 6px;
+    }
+    .result-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .sim-bar {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .sim-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>IAM Handwritten Word Retrieval System</h1>
+      <p class="subtitle">
+        PHOC Descriptors + Classical Computer Vision &amp; Ridge Regression (No CNN / Deep Learning)
+      </p>
+      <span class="badge">Gallery: {{ gallery_count }} words ({{ gallery_mode }}) | PHOC dims: {{ phoc_dims }}</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('text', this)">Option 1: Search by Typed Text</button>
+      <button class="tab-btn" onclick="switchTab('image', this)">Option 2: Search by Handwritten Photo</button>
+    </div>
+
+    <div id="tab-text" class="panel active">
+      <strong>Method A: Typed Word &rarr; PHOC &rarr; Cosine Similarity</strong>
+      <div class="controls">
+        <input id="text-query" type="text" value="hello" placeholder="Enter an English word (e.g., hello, world, london)..." />
+        <select id="text-topk">
+          <option value="5" selected>Top 5</option>
+          <option value="10">Top 10</option>
+        </select>
+        <label class="checkbox-label">
+          <input id="text-dedup" type="checkbox" checked /> Unique words only
+        </label>
+        <button class="btn-primary" onclick="searchText()">Search Text</button>
+      </div>
+      <div id="text-status" class="status-msg"></div>
+      <div id="text-results" class="results-grid"></div>
+    </div>
+
+    <div id="tab-image" class="panel">
+      <strong>Method B: Handwritten Image &rarr; Classical Preprocessing &amp; SP-HOG &rarr; Ridge PHOC Estimate</strong>
+      <div class="controls">
+        <input id="image-file" type="file" accept="image/*" />
+        <select id="image-topk">
+          <option value="5" selected>Top 5</option>
+          <option value="10">Top 10</option>
+        </select>
+        <label class="checkbox-label">
+          <input id="image-photo" type="checkbox" checked /> Phone photo cleanup
+        </label>
+        <label class="checkbox-label">
+          <input id="image-dedup" type="checkbox" checked /> Unique words only
+        </label>
+        <button class="btn-primary" onclick="searchImage()">Search Image</button>
+      </div>
+      <div id="image-preview" class="preview-box">
+        <div class="preview-item">
+          <div class="preview-label">Normalized Input (48&times;160)</div>
+          <img id="norm-img" alt="Normalized preview" />
+        </div>
+        <div class="preview-item">
+          <div class="preview-label">Diagnostics (Zero label input used)</div>
+          <div id="diag-info" style="font-size:0.86rem;"></div>
+        </div>
+      </div>
+      <div id="image-status" class="status-msg"></div>
+      <div id="image-results" class="results-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    function renderResults(containerId, matches) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = '';
+      for (const m of matches) {
+        const pct = Math.max(0, Math.min(100, Math.round(m.similarity * 100)));
+        const card = document.createElement('div');
+        card.className = 'result-card';
+        card.innerHTML = `
+          <img src="${m.image_url}" alt="${m.transcription}" />
+          <div class="result-word">#${m.rank}: ${m.transcription}</div>
+          <div class="result-meta">${m.word_id}</div>
+          <div class="result-meta">Similarity: <strong>${m.similarity.toFixed(4)}</strong></div>
+          <div class="sim-bar"><div class="sim-fill" style="width:${pct}%"></div></div>
+        `;
+        box.appendChild(card);
+      }
+    }
+
+    async function searchText() {
+      const q = document.getElementById('text-query').value.trim();
+      const topk = document.getElementById('text-topk').value;
+      const dedup = document.getElementById('text-dedup').checked;
+      const status = document.getElementById('text-status');
+      status.textContent = 'Searching...';
+      try {
+        const res = await fetch('/api/search-text', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ query: q, top_k: Number(topk), deduplicate: dedup })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Search failed');
+        status.textContent = `Showing top ${data.matches.length} results for "${q}".`;
+        renderResults('text-results', data.matches);
+      } catch (err) {
+        status.textContent = 'Error: ' + err.message;
+      }
+    }
+
+    async function searchImage() {
+      const fileInp = document.getElementById('image-file');
+      const status = document.getElementById('image-status');
+      if (!fileInp.files || !fileInp.files[0]) {
+        status.textContent = 'Please select a handwritten word image file first.';
+        return;
+      }
+      const fd = new FormData();
+      fd.append('image', fileInp.files[0]);
+      fd.append('top_k', document.getElementById('image-topk').value);
+      fd.append('is_photo', document.getElementById('image-photo').checked ? 'true' : 'false');
+      fd.append('deduplicate', document.getElementById('image-dedup').checked ? 'true' : 'false');
+
+      status.textContent = 'Preprocessing image & predicting PHOC...';
+      try {
+        const res = await fetch('/api/search-image', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Image search failed');
+        document.getElementById('norm-img').src = data.preprocessed_data_url;
+        document.getElementById('diag-info').innerHTML =
+          `Foreground density: <strong>${(data.fg_density * 100).toFixed(1)}%</strong> | Aspect ratio: <strong>${data.aspect_ratio.toFixed(2)}</strong><br/>` +
+          `Top predicted chars: ${data.top_predicted_chars.join(', ') || 'none'}`;
+        document.getElementById('image-preview').classList.add('visible');
+        status.textContent = `Showing top ${data.matches.length} visual matches.`;
+        renderResults('image-results', data.matches);
+      } catch (err) {
+        status.textContent = 'Error: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

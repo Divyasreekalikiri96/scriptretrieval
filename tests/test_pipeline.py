@@ -181,3 +181,58 @@ def test_classical_features_and_models_end_to_end(tmp_path):
     m_b = evaluate_retrieval_predictions(pred_all, Y, words, words, exclude_self=True)
     assert 0.0 <= m_b["map"] <= 1.0
     assert m_b["num_queries"] == len(words)
+
+
+def test_vercel_flask_app_and_lite_engine(tmp_path):
+    """Verify lightweight Vercel Flask app & pure-NumPy/Pillow engine without cv2/sklearn."""
+    import io
+    import app as vercel_app
+    from src.lite_engine import generate_phoc_lite
+
+    assert os.path.isdir(vercel_app.ASSETS_DIR), "demo_assets directory must exist"
+    client = vercel_app.app.test_client()
+
+    r_home = client.get("/")
+    assert r_home.status_code == 200
+    assert b"IAM Handwritten Word Retrieval System" in r_home.data
+
+    r_health = client.get("/api/health")
+    assert r_health.status_code == 200
+    assert r_health.get_json()["status"] == "ok"
+
+    # Method A: Typed Text Search
+    r_text = client.post("/api/search-text", json={"query": "hello", "top_k": 5, "deduplicate": True})
+    assert r_text.status_code == 200
+    matches_a = r_text.get_json()["matches"]
+    assert len(matches_a) == 5
+    assert matches_a[0]["transcription"].lower() == "hello"
+    assert abs(matches_a[0]["similarity"] - 1.0) < 1e-4
+
+    # Check PHOC parity between full src/phoc.py and lite_engine
+    engine = vercel_app.get_engine()
+    from src.phoc import PHOCConfig, generate_phoc
+    cfg = PHOCConfig(
+        characters=engine.phoc_config["characters"],
+        bigrams=engine.phoc_config["bigrams"],
+        unigram_levels=tuple(engine.phoc_config["unigram_levels"]),
+        bigram_levels=tuple(engine.phoc_config["bigram_levels"]),
+        overlap_threshold=float(engine.phoc_config["overlap_threshold"]),
+    )
+    assert np.allclose(generate_phoc("hello", cfg), generate_phoc_lite("hello", engine.phoc_config))
+
+    # Method B: Handwritten Image Search (no transcription passed)
+    photo = _make_synthetic_word_image("hello", bg_level=190, add_speck=True, gradient_shadow=True)
+    buf = io.BytesIO()
+    Image.fromarray(photo).save(buf, format="PNG")
+    buf.seek(0)
+    r_img = client.post(
+        "/api/search-image",
+        data={"image": (buf, "query.png"), "top_k": "5", "is_photo": "true", "deduplicate": "true"},
+        content_type="multipart/form-data",
+    )
+    assert r_img.status_code == 200
+    payload = r_img.get_json()
+    assert len(payload["matches"]) == 5
+    assert payload["preprocessed_data_url"].startswith("data:image/png;base64,")
+    assert 0.01 < payload["fg_density"] < 0.40
+
